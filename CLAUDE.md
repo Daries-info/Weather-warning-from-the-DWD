@@ -15,16 +15,23 @@ nicht raten.
 
 ## PHP
 
-- Minimum: PHP 8.3. Code muss bis einschließlich PHP 8.4 fehlerfrei laufen.
-- PHP-8.3-Features sind erlaubt und erwünscht: `readonly` auf Klassenebene,
-  typed class constants, Enums, First-class callable syntax.
+- Minimum: PHP 8.1.2 (Mindestanforderung von WoltLab Suite 6.2). Code muss
+  bis einschließlich PHP 8.4 fehlerfrei laufen.
+- PHP-8.1-Features sind erlaubt und erwünscht: `readonly`-Properties, Enums,
+  First-class callable syntax, `new` in Initialisierern. `#[\Override]` ist
+  ebenfalls erlaubt, da PHP 8.1 unbekannte Attribute ignoriert.
+- Nicht erlaubt, da erst ab PHP 8.2/8.3 verfügbar (Parse-Error unter 8.1):
+  `readonly` auf Klassenebene, typed class constants, DNF-Typen, eigenständige
+  `true`/`false`/`null`-Typen, Konstanten in Traits sowie Funktionen wie
+  `json_validate()` oder `mb_str_pad()`.
 - PHPStan Level 6 muss ohne Fehler bestehen – bei jeder Änderung beachten.
+  `phpstan.neon` prüft gegen PHP 8.1 als Minimum (`phpVersion.min: 80102`).
 - Formulare: `FormBuilder` verwenden, kein manuelles Formularhandling.
 - Tabellarische ACP-Ansichten: `Grid Views` oder `List Views`, keine
   Legacy-`*List`-Klassen ohne Grund.
 - Caching: neue Eager-Cache-Mechanik nutzen. Kein Redis.
 - Kein toter/auskommentierter Code, keine Legacy-Kompatibilitätsschichten
-  für PHP < 8.3.
+  für PHP < 8.1.
 
 ## JavaScript / Frontend
 
