@@ -31,14 +31,14 @@ final class WeatherWarning extends DatabaseObject
 {
     protected static $databaseTableIndexName = 'warningID';
 
-    private const int TYPE_HEAT = 8;
+    private const TYPE_HEAT = 8;
 
-    private const int TYPE_UV = 9;
+    private const TYPE_UV = 9;
 
     /**
      * A preliminary information always announces a severe weather warning.
      */
-    private const int PRELIMINARY_LEVEL = 3;
+    private const PRELIMINARY_LEVEL = 3;
 
     /**
      * Creates a new instance of WeatherWarning class.

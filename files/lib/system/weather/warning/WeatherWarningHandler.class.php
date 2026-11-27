@@ -24,7 +24,7 @@ final class WeatherWarningHandler extends SingletonFactory
      * Marks a failed rebuild of the empty weather warning cache. Only its existence matters,
      * the cache source drops it after the lifetime of the weather warning cache.
      */
-    private const string REBUILD_FAILED_CACHE_NAME = 'weatherWarningRebuildFailed';
+    private const REBUILD_FAILED_CACHE_NAME = 'weatherWarningRebuildFailed';
 
     private WeatherWarningCacheData $cache;
 

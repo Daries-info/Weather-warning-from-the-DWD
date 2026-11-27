@@ -30,7 +30,7 @@ final class WeatherWarningListView extends AbstractListView
     /**
      * Language items of the warning types of the DWD.
      */
-    private const array TYPE_LANGUAGE_ITEMS = [
+    private const TYPE_LANGUAGE_ITEMS = [
         0 => 'wcf.weatherWarning.dwd.map.thunder',
         1 => 'wcf.weatherWarning.dwd.map.storm',
         2 => 'wcf.weatherWarning.dwd.map.rain',
@@ -86,12 +86,6 @@ final class WeatherWarningListView extends AbstractListView
         $this->setDefaultSortField('severity');
         $this->setDefaultSortOrder('DESC');
         $this->setItemsPerPage(50);
-    }
-
-    #[\Override]
-    protected function applyFilters(): void
-    {
-        // Overwrite the default filtering, as this is already applied when the data is loaded.
     }
 
     /**
@@ -231,6 +225,9 @@ final class WeatherWarningListView extends AbstractListView
         $this->objectList = $this->createObjectList();
         $this->fireInitializedEvent();
         $this->validate();
+        // Only discards unknown filters and invalid filter values, the conditions added to the object list are
+        // never used, as the filters are applied when the data is loaded.
+        $this->applyFilters();
 
         $objects = $this->loadDataSource();
         $this->objectCount = \count($objects);
