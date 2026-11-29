@@ -38,6 +38,12 @@
 				{/if}
 			</dd>
 		</div>
+		{if $warning->hasAltitudeLimit()}
+			<div>
+				<dt>{lang}wcf.weatherWarning.altitude{/lang}</dt>
+				<dd>{lang}wcf.weatherWarning.altitude.limit{/lang}</dd>
+			</div>
+		{/if}
 	</dl>
 
 	<div class="weatherWarning__description">

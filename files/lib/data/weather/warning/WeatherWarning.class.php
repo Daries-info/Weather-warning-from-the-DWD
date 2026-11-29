@@ -87,6 +87,16 @@ final class WeatherWarning extends DatabaseObject
         return $this->altitudeStart;
     }
 
+    /**
+     * Returns true if the warning only applies above or below a certain altitude.
+     *
+     * @since 2.1.2
+     */
+    public function hasAltitudeLimit(): bool
+    {
+        return ($this->getAltitudeStart() ?? 0) > 0 || $this->getAltitudeEnd() !== null;
+    }
+
     public function getDescription(): string
     {
         return $this->description;

@@ -34,6 +34,8 @@
 
 		<category name="wcf.weatherWarning">
 			<item name="wcf.weatherWarning.allWarnings"><![CDATA[<a href="{link controller='WeatherWarnings'}{/link}">Alle Warnungen</a>]]></item>
+			<item name="wcf.weatherWarning.altitude"><![CDATA[Höhe]]></item>
+			<item name="wcf.weatherWarning.altitude.limit"><![CDATA[{if $warning->getAltitudeStart() && $warning->getAltitudeEnd() !== null}{#$warning->getAltitudeStart()} m bis {#$warning->getAltitudeEnd()} m{elseif $warning->getAltitudeStart()}oberhalb von {#$warning->getAltitudeStart()} m{else}unterhalb von {#$warning->getAltitudeEnd()} m{/if}]]></item>
 			<item name="wcf.weatherWarning.box.settings.map"><![CDATA[Deutschlandkarte (nach Warnkriterien)]]></item>
 			<item name="wcf.weatherWarning.box.settings.viewMapInfo"><![CDATA[Deutschlandkarte Information anzeigen]]></item>
 			<item name="wcf.weatherWarning.dwd"><![CDATA[Wetterwarnung DWD]]></item>
