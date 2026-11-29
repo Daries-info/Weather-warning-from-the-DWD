@@ -3,6 +3,7 @@
 namespace wcf\system\box;
 
 use wcf\data\box\Box;
+use wcf\system\cache\tolerant\WeatherWarningCache;
 use wcf\system\WCF;
 use wcf\system\weather\warning\WeatherWarningHandler;
 use wcf\util\StringUtil;
@@ -98,8 +99,9 @@ final class WeatherWarningGermanyBoxController extends AbstractBoxController imp
     #[\Override]
     public function readConditions(): void
     {
-        if (($_POST['map'] ?? '') !== '') {
-            $this->map = StringUtil::trim($_POST['map']);
+        $map = \is_string($_POST['map'] ?? null) ? StringUtil::trim($_POST['map']) : '';
+        if (isset(WeatherWarningCache::GERMANY_MAP_URLS[$map])) {
+            $this->map = $map;
         }
 
         if ((int)($_POST['viewMapInfo'] ?? 0) === 1) {
