@@ -8,6 +8,8 @@ use GuzzleHttp\Promise\PromiseInterface;
 use GuzzleHttp\Promise\Utils;
 use GuzzleHttp\Psr7\Request;
 use Psr\Http\Message\ResponseInterface;
+use wcf\data\box\BoxList;
+use wcf\data\object\type\ObjectTypeCache;
 use wcf\data\weather\warning\WeatherWarning;
 use wcf\system\cache\tolerant\data\WeatherWarningCacheData;
 use wcf\system\io\AtomicWriter;
@@ -93,9 +95,9 @@ final class WeatherWarningCache extends AbstractTolerantCache
      *
      * All resources are requested concurrently. If the warnings cannot be loaded, the whole rebuild
      * is aborted and the previously cached (now merely stale) data continues to be served, instead
-     * of overwriting good data with an empty result. Maps and fire indices are stored in
-     * `IMAGE_DIRECTORY`, those that cannot be loaded are left empty, so that the boxes showing
-     * them are hidden until the next rebuild.
+     * of overwriting good data with an empty result. Only the maps chosen in the enabled Germany boxes
+     * are requested. Maps and fire indices are stored in `IMAGE_DIRECTORY`, those that cannot be loaded
+     * are left empty, so that the boxes showing them are hidden until the next rebuild.
      */
     #[\Override]
     protected function rebuildCacheData(): WeatherWarningCacheData
@@ -109,8 +111,8 @@ final class WeatherWarningCache extends AbstractTolerantCache
             ? $this->requestImage('grasslandFireIndex', self::GERMANY_GRASSLANDFIREINDEX_URL)
             : Create::promiseFor('');
         $germanyMaps = [];
-        foreach (self::GERMANY_MAP_URLS as $key => $url) {
-            $germanyMaps[$key] = $this->requestImage($key, $url);
+        foreach ($this->getRequiredGermanyMaps() as $key) {
+            $germanyMaps[$key] = $this->requestImage($key, self::GERMANY_MAP_URLS[$key]);
         }
 
         [$forestFireHazardIndexWBI, $grasslandFireIndex, $germanyMaps, [$warnings, $time]] = Utils::all([
@@ -121,6 +123,41 @@ final class WeatherWarningCache extends AbstractTolerantCache
         ])->wait();
 
         return new WeatherWarningCacheData($warnings, $time, $forestFireHazardIndexWBI, $grasslandFireIndex, $germanyMaps);
+    }
+
+    /**
+     * Returns the keys of the maps that are chosen in the enabled Germany boxes.
+     *
+     * @return list<string>
+     */
+    private function getRequiredGermanyMaps(): array
+    {
+        $objectTypeID = ObjectTypeCache::getInstance()->getObjectTypeIDByName(
+            'com.woltlab.wcf.boxController',
+            'dev.daries.weatherWarning.germany'
+        );
+        if ($objectTypeID === null) {
+            return [];
+        }
+
+        $boxList = new BoxList();
+        $boxList->getConditionBuilder()->add('box.objectTypeID = ?', [$objectTypeID]);
+        $boxList->getConditionBuilder()->add('box.isDisabled = ?', [0]);
+        $boxList->readObjects();
+
+        $maps = [];
+        foreach ($boxList as $box) {
+            $map = $box->additionalData['map'] ?? '';
+            if ($map === '') {
+                $map = 'map';
+            }
+
+            if (isset(self::GERMANY_MAP_URLS[$map])) {
+                $maps[$map] = $map;
+            }
+        }
+
+        return \array_values($maps);
     }
 
     /**
