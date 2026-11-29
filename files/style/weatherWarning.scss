@@ -412,3 +412,16 @@
 		margin-bottom: 5px;
 	}
 }
+
+/* Matches the dismiss button of the notices of the core. */
+.weatherWarningNotice__dismiss {
+	cursor: pointer;
+	float: right;
+
+	@include screen-md-down {
+		font-size: 18px;
+		height: 24px;
+		line-height: 24px;
+		width: 24px;
+	}
+}

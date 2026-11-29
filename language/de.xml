@@ -91,6 +91,7 @@
 			<item name="wcf.weatherWarning.noEnd"><![CDATA[Offen]]></item>
 			<item name="wcf.weatherWarning.notice"><![CDATA[Für {if LANGUAGE_USE_INFORMAL_VARIANT}deine{else}Ihre{/if} Region (<a href="{link controller='WeatherWarnings'}{/link}">{$__wcf->getUserWeatherWarningHandler()->getRegion()}</a>) liegt eine Wetterwarnung vom DWD vor!]]></item>
 			<item name="wcf.weatherWarning.notice.defaultRegion"><![CDATA[Für die Region (<a href="{link controller='WeatherWarnings'}{/link}">{$__wcf->getUserWeatherWarningHandler()->getRegion()}</a>) liegt eine Wetterwarnung vom DWD vor!]]></item>
+			<item name="wcf.weatherWarning.notice.dismiss"><![CDATA[Hinweis ausblenden, bis eine neue Warnung vorliegt]]></item>
 			<item name="wcf.weatherWarning.onlyActive"><![CDATA[Nur aktuell gültige Warnungen]]></item>
 			<item name="wcf.weatherWarning.otherRegions"><![CDATA[Weitere Warnungen]]></item>
 			<item name="wcf.weatherWarning.ownRegion"><![CDATA[{if LANGUAGE_USE_INFORMAL_VARIANT}Deine{else}Ihre{/if} Region]]></item>

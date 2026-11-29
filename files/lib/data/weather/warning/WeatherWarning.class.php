@@ -112,6 +112,23 @@ final class WeatherWarning extends DatabaseObject
         return $this->event;
     }
 
+    /**
+     * Returns a fingerprint that stays the same as long as the region, the type, the warning level
+     * and the start of the warning do not change. `warnings.json` has no IDs of its own.
+     *
+     * @since 2.1.2
+     */
+    public function getFingerprint(): string
+    {
+        return \hash('xxh3', \sprintf(
+            '%s|%d|%d|%d',
+            $this->getRegionName(),
+            $this->getType(),
+            $this->getSeverityLevel(),
+            $this->getStart()
+        ));
+    }
+
     public function getHeadline(): string
     {
         return $this->headline;

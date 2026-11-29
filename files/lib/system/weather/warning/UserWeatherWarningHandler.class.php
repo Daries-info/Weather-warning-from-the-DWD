@@ -5,6 +5,7 @@ namespace wcf\system\weather\warning;
 use wcf\data\weather\warning\WeatherWarning;
 use wcf\system\event\EventHandler;
 use wcf\system\SingletonFactory;
+use wcf\system\user\storage\UserStorageHandler;
 use wcf\system\WCF;
 
 /**
@@ -16,6 +17,11 @@ use wcf\system\WCF;
  */
 final class UserWeatherWarningHandler extends SingletonFactory
 {
+    /**
+     * Key of the fingerprints of the dismissed notice, in the user storage for users and in the session for guests.
+     */
+    private const DISMISSED_NOTICE_STORAGE_KEY = 'weatherWarningDismissedNotice';
+
     /**
      * region
      */
@@ -60,27 +66,103 @@ final class UserWeatherWarningHandler extends SingletonFactory
     }
 
     /**
-     * Returns the highest warning level of the current region that reaches the minimum warning level
-     * of the notice, or 0 if there is none. A preliminary information counts as the warning it announces,
-     * unless preliminary information is excluded from the notice.
+     * Returns the highest warning level of the warnings shown in the notice, or 0 if there is none.
      *
      * @since 2.1.2
      */
     public function getNoticeLevel(): int
     {
         $noticeLevel = 0;
-        foreach ($this->getWarnings() as $warning) {
-            if ($warning->isPreliminary() && !WEATHER_WARNING_NOTICE_PRELIMINARY) {
-                continue;
-            }
-
-            $level = $warning->getSeverityLevel();
-            if ($level >= (int)WEATHER_WARNING_NOTICE_MIN_LEVEL) {
-                $noticeLevel = \max($noticeLevel, $level);
-            }
+        foreach ($this->getNoticeWarnings() as $warning) {
+            $noticeLevel = \max($noticeLevel, $warning->getSeverityLevel());
         }
 
         return $noticeLevel;
+    }
+
+    /**
+     * Returns the fingerprints of the warnings shown in the notice.
+     *
+     * @return list<string>
+     * @since 2.1.2
+     */
+    public function getNoticeFingerprints(): array
+    {
+        return \array_values(\array_unique(\array_map(
+            static fn(WeatherWarning $warning): string => $warning->getFingerprint(),
+            $this->getNoticeWarnings()
+        )));
+    }
+
+    /**
+     * Returns true if the notice has been dismissed and no warning has been added to it since.
+     *
+     * @since 2.1.2
+     */
+    public function isNoticeDismissed(): bool
+    {
+        $fingerprints = $this->getNoticeFingerprints();
+        if ($fingerprints === []) {
+            return false;
+        }
+
+        return \array_diff($fingerprints, $this->getDismissedNoticeFingerprints()) === [];
+    }
+
+    /**
+     * Dismisses the notice for the warnings with the given fingerprints. Fingerprints of warnings
+     * that are not shown in the notice are ignored, so that a warning added in the meantime is still shown.
+     *
+     * @param string[] $fingerprints
+     * @since 2.1.2
+     */
+    public function dismissNotice(array $fingerprints): void
+    {
+        $value = \implode(',', \array_intersect($this->getNoticeFingerprints(), $fingerprints));
+
+        $userID = WCF::getUser()->userID;
+        if ($userID) {
+            UserStorageHandler::getInstance()->update($userID, self::DISMISSED_NOTICE_STORAGE_KEY, $value);
+        } else {
+            WCF::getSession()->register(self::DISMISSED_NOTICE_STORAGE_KEY, $value);
+        }
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function getDismissedNoticeFingerprints(): array
+    {
+        $value = WCF::getUser()->userID
+            ? UserStorageHandler::getInstance()->getField(self::DISMISSED_NOTICE_STORAGE_KEY)
+            : WCF::getSession()->getVar(self::DISMISSED_NOTICE_STORAGE_KEY);
+
+        if (!\is_string($value) || $value === '') {
+            return [];
+        }
+
+        return \explode(',', $value);
+    }
+
+    /**
+     * Returns the warnings of the current region that reach the minimum warning level of the notice.
+     * A preliminary information counts as the warning it announces, unless preliminary information
+     * is excluded from the notice.
+     *
+     * @return WeatherWarning[]
+     */
+    private function getNoticeWarnings(): array
+    {
+        return \array_filter(
+            $this->getWarnings(),
+            static function (WeatherWarning $warning): bool {
+                if ($warning->isPreliminary() && !WEATHER_WARNING_NOTICE_PRELIMINARY) {
+                    return false;
+                }
+
+                return $warning->getSeverityLevel() >= (int)WEATHER_WARNING_NOTICE_MIN_LEVEL;
+            }
+        );
     }
 
     #[\Override]

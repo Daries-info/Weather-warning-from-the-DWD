@@ -91,6 +91,7 @@
 			<item name="wcf.weatherWarning.noEnd"><![CDATA[Open]]></item>
 			<item name="wcf.weatherWarning.notice"><![CDATA[For your region (<a href="{link controller='WeatherWarnings'}{/link}">{$__wcf->getUserWeatherWarningHandler()->getRegion()}</a>) there is a weather warning from the DWD!]]></item>
 			<item name="wcf.weatherWarning.notice.defaultRegion"><![CDATA[There is a weather warning from the DWD for the region (<a href="{link controller='WeatherWarnings'}{/link}">{$__wcf->getUserWeatherWarningHandler()->getRegion()}</a>)!]]></item>
+			<item name="wcf.weatherWarning.notice.dismiss"><![CDATA[Hide the notice until there is a new warning]]></item>
 			<item name="wcf.weatherWarning.onlyActive"><![CDATA[Only currently valid warnings]]></item>
 			<item name="wcf.weatherWarning.otherRegions"><![CDATA[Other warnings]]></item>
 			<item name="wcf.weatherWarning.ownRegion"><![CDATA[Your region]]></item>
