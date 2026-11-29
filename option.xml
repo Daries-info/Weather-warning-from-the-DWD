@@ -20,6 +20,11 @@
 				<categoryname>user.weatherWarning</categoryname>
 				<optiontype>weatherWarningRegion</optiontype>
 			</option>
+			<option name="weather_warning_notice_default_region">
+				<categoryname>user.weatherWarning</categoryname>
+				<optiontype>boolean</optiontype>
+				<defaultvalue>1</defaultvalue>
+			</option>
 			<option name="weather_warning_enable_forest_fire_hazard_index_wbi">
 				<categoryname>user.weatherWarning</categoryname>
 				<optiontype>boolean</optiontype>

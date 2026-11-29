@@ -18,6 +18,8 @@
 			<item name="wcf.acp.option.weather_warning_default_region.description"><![CDATA[Enter a default region here. This region is used if the user has not entered anything in their profile.]]></item>
 			<item name="wcf.acp.option.weather_warning_enable_forest_fire_hazard_index_wbi"><![CDATA[Show Forest Fire Hazard Index WBI]]></item>
 			<item name="wcf.acp.option.weather_warning_enable_grassland_fire_index"><![CDATA[Show Grassland - Fire Index]]></item>
+			<item name="wcf.acp.option.weather_warning_notice_default_region"><![CDATA[Show notice for the default region]]></item>
+			<item name="wcf.acp.option.weather_warning_notice_default_region.description"><![CDATA[Shows guests and users without a region of their own a notice if there is a weather warning for the default region.]]></item>
 		</category>
 
 		<category name="wcf.user.option">
@@ -81,6 +83,7 @@
 			<item name="wcf.weatherWarning.noData"><![CDATA[There is currently no weather warning data available yet. Please check back shortly.]]></item>
 			<item name="wcf.weatherWarning.noEnd"><![CDATA[Open]]></item>
 			<item name="wcf.weatherWarning.notice"><![CDATA[For your region (<a href="{link controller='WeatherWarnings'}{/link}">{$__wcf->getUserWeatherWarningHandler()->getRegion()}</a>) there is a weather warning from the DWD!]]></item>
+			<item name="wcf.weatherWarning.notice.defaultRegion"><![CDATA[There is a weather warning from the DWD for the region (<a href="{link controller='WeatherWarnings'}{/link}">{$__wcf->getUserWeatherWarningHandler()->getRegion()}</a>)!]]></item>
 			<item name="wcf.weatherWarning.onlyActive"><![CDATA[Only currently valid warnings]]></item>
 			<item name="wcf.weatherWarning.otherRegions"><![CDATA[Other warnings]]></item>
 			<item name="wcf.weatherWarning.ownRegion"><![CDATA[Your region]]></item>

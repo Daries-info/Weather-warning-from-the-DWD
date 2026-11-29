@@ -18,6 +18,8 @@
 			<item name="wcf.acp.option.weather_warning_default_region.description"><![CDATA[{if LANGUAGE_USE_INFORMAL_VARIANT}Gib{else}Geben Sie{/if} hier eine Standardregion an. Diese Region wird genommen, wenn der Benutzer keine Angabe in seinem Profil vorgenommen hat.]]></item>
 			<item name="wcf.acp.option.weather_warning_enable_forest_fire_hazard_index_wbi"><![CDATA[Waldbrand-Gefahrenindex WBI anzeigen]]></item>
 			<item name="wcf.acp.option.weather_warning_enable_grassland_fire_index"><![CDATA[Grasland - Feuerindex anzeigen]]></item>
+			<item name="wcf.acp.option.weather_warning_notice_default_region"><![CDATA[Hinweis für die Standardregion anzeigen]]></item>
+			<item name="wcf.acp.option.weather_warning_notice_default_region.description"><![CDATA[Zeigt Gästen und Benutzern ohne eigene Region einen Hinweis an, wenn für die Standardregion eine Wetterwarnung vorliegt.]]></item>
 		</category>
 
 		<category name="wcf.user.option">
@@ -81,6 +83,7 @@
 			<item name="wcf.weatherWarning.noData"><![CDATA[Aktuell sind noch keine Wetterwarnungsdaten vorhanden. Bitte {if LANGUAGE_USE_INFORMAL_VARIANT}versuche{else}versuchen Sie{/if} es in Kürze erneut.]]></item>
 			<item name="wcf.weatherWarning.noEnd"><![CDATA[Offen]]></item>
 			<item name="wcf.weatherWarning.notice"><![CDATA[Für {if LANGUAGE_USE_INFORMAL_VARIANT}deine{else}Ihre{/if} Region (<a href="{link controller='WeatherWarnings'}{/link}">{$__wcf->getUserWeatherWarningHandler()->getRegion()}</a>) liegt eine Wetterwarnung vom DWD vor!]]></item>
+			<item name="wcf.weatherWarning.notice.defaultRegion"><![CDATA[Für die Region (<a href="{link controller='WeatherWarnings'}{/link}">{$__wcf->getUserWeatherWarningHandler()->getRegion()}</a>) liegt eine Wetterwarnung vom DWD vor!]]></item>
 			<item name="wcf.weatherWarning.onlyActive"><![CDATA[Nur aktuell gültige Warnungen]]></item>
 			<item name="wcf.weatherWarning.otherRegions"><![CDATA[Weitere Warnungen]]></item>
 			<item name="wcf.weatherWarning.ownRegion"><![CDATA[{if LANGUAGE_USE_INFORMAL_VARIANT}Deine{else}Ihre{/if} Region]]></item>
