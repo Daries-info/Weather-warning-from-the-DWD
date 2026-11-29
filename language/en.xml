@@ -108,12 +108,4 @@
 			<item name="wcf.weatherWarning.viewFullSize"><![CDATA[View full size]]></item>
 		</category>
 	</import>
-
-	<delete>
-		<item name="wcf.acp.option.weather_warning_enable_forestFireHazardIndexWBI" />
-		<item name="wcf.acp.option.weather_warning_enable_grasslandFireIndex" />
-		<item name="wcf.weatherWarning.region.info" />
-		<item name="wcf.weatherWarning.region.info.text" />
-		<item name="wcf.weatherWarning.sort" />
-	</delete>
 </language>
