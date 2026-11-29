@@ -59,6 +59,30 @@ final class UserWeatherWarningHandler extends SingletonFactory
         return $this->getWarnings() !== [];
     }
 
+    /**
+     * Returns the highest warning level of the current region that reaches the minimum warning level
+     * of the notice, or 0 if there is none. A preliminary information counts as the warning it announces,
+     * unless preliminary information is excluded from the notice.
+     *
+     * @since 2.1.2
+     */
+    public function getNoticeLevel(): int
+    {
+        $noticeLevel = 0;
+        foreach ($this->getWarnings() as $warning) {
+            if ($warning->isPreliminary() && !WEATHER_WARNING_NOTICE_PRELIMINARY) {
+                continue;
+            }
+
+            $level = $warning->getSeverityLevel();
+            if ($level >= (int)WEATHER_WARNING_NOTICE_MIN_LEVEL) {
+                $noticeLevel = \max($noticeLevel, $level);
+            }
+        }
+
+        return $noticeLevel;
+    }
+
     #[\Override]
     protected function init(): void
     {

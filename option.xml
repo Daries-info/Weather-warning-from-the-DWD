@@ -25,6 +25,20 @@
 				<optiontype>boolean</optiontype>
 				<defaultvalue>1</defaultvalue>
 			</option>
+			<option name="weather_warning_notice_min_level">
+				<categoryname>user.weatherWarning</categoryname>
+				<optiontype>select</optiontype>
+				<defaultvalue>1</defaultvalue>
+				<selectoptions>1:wcf.weatherWarning.minLevel.1
+2:wcf.weatherWarning.minLevel.2
+3:wcf.weatherWarning.minLevel.3
+4:wcf.weatherWarning.minLevel.4</selectoptions>
+			</option>
+			<option name="weather_warning_notice_preliminary">
+				<categoryname>user.weatherWarning</categoryname>
+				<optiontype>boolean</optiontype>
+				<defaultvalue>1</defaultvalue>
+			</option>
 			<option name="weather_warning_enable_forest_fire_hazard_index_wbi">
 				<categoryname>user.weatherWarning</categoryname>
 				<optiontype>boolean</optiontype>

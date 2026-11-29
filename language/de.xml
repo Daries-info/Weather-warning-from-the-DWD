@@ -20,6 +20,10 @@
 			<item name="wcf.acp.option.weather_warning_enable_grassland_fire_index"><![CDATA[Grasland - Feuerindex anzeigen]]></item>
 			<item name="wcf.acp.option.weather_warning_notice_default_region"><![CDATA[Hinweis für die Standardregion anzeigen]]></item>
 			<item name="wcf.acp.option.weather_warning_notice_default_region.description"><![CDATA[Zeigt Gästen und Benutzern ohne eigene Region einen Hinweis an, wenn für die Standardregion eine Wetterwarnung vorliegt.]]></item>
+			<item name="wcf.acp.option.weather_warning_notice_min_level"><![CDATA[Mindest-Warnstufe für den Hinweis]]></item>
+			<item name="wcf.acp.option.weather_warning_notice_min_level.description"><![CDATA[Der Hinweis wird nur angezeigt, wenn für die Region eine Warnung ab dieser Warnstufe vorliegt.]]></item>
+			<item name="wcf.acp.option.weather_warning_notice_preliminary"><![CDATA[Vorabinformationen im Hinweis berücksichtigen]]></item>
+			<item name="wcf.acp.option.weather_warning_notice_preliminary.description"><![CDATA[Eine Vorabinformation kündigt ein mögliches Unwetter an und zählt für den Hinweis wie eine Warnung der Stufe 3.]]></item>
 		</category>
 
 		<category name="wcf.user.option">
@@ -78,6 +82,7 @@
 			<item name="wcf.weatherWarning.hidePreliminary"><![CDATA[Vorabinformationen ausblenden]]></item>
 			<item name="wcf.weatherWarning.level"><![CDATA[Stufe {#$warning->getWarnLevel()} von {#$warning->getMaxWarnLevel()}]]></item>
 			<item name="wcf.weatherWarning.minLevel"><![CDATA[Mindest-Warnstufe]]></item>
+			<item name="wcf.weatherWarning.minLevel.1"><![CDATA[ab Stufe 1 (alle Warnungen)]]></item>
 			<item name="wcf.weatherWarning.minLevel.2"><![CDATA[ab Stufe 2 (markantes Wetter)]]></item>
 			<item name="wcf.weatherWarning.minLevel.3"><![CDATA[ab Stufe 3 (Unwetter)]]></item>
 			<item name="wcf.weatherWarning.minLevel.4"><![CDATA[Stufe 4 (extremes Unwetter)]]></item>
