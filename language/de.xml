@@ -41,6 +41,8 @@
 			<item name="wcf.weatherWarning.altitude"><![CDATA[Höhe]]></item>
 			<item name="wcf.weatherWarning.altitude.limit"><![CDATA[{if $warning->getAltitudeStart() && $warning->getAltitudeEnd() !== null}{#$warning->getAltitudeStart()} m bis {#$warning->getAltitudeEnd()} m{elseif $warning->getAltitudeStart()}oberhalb von {#$warning->getAltitudeStart()} m{else}unterhalb von {#$warning->getAltitudeEnd()} m{/if}]]></item>
 			<item name="wcf.weatherWarning.box.settings.map"><![CDATA[Deutschlandkarte (nach Warnkriterien)]]></item>
+			<item name="wcf.weatherWarning.box.settings.showWithoutWarnings"><![CDATA[Auch anzeigen, wenn keine Warnungen vorliegen]]></item>
+			<item name="wcf.weatherWarning.box.settings.showWithoutWarnings.description"><![CDATA[Ist die Option deaktiviert, erscheint die Box nur, wenn für die Region eine Warnung vorliegt.]]></item>
 			<item name="wcf.weatherWarning.box.settings.viewMapInfo"><![CDATA[Deutschlandkarte Information anzeigen]]></item>
 			<item name="wcf.weatherWarning.dwd"><![CDATA[Wetterwarnung DWD]]></item>
 			<item name="wcf.weatherWarning.defaultRegion"><![CDATA[Unsere Region]]></item>
