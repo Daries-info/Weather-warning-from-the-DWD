@@ -91,6 +91,7 @@ final class WeatherWarningGermanyBoxController extends AbstractBoxController imp
             [
                 'germanyMap' => $germanyMap,
                 'map' => $this->map,
+                'mapName' => $this->map === 'map' ? '' : WCF::getLanguage()->get('wcf.weatherWarning.dwd.map.' . $this->map),
                 'viewMapInfo' => $this->viewMapInfo,
             ]
         );

@@ -78,6 +78,7 @@
 			<item name="wcf.weatherWarning.empty.region"><![CDATA[{if LANGUAGE_USE_INFORMAL_VARIANT}Lege in deinem{else}Legen Sie in Ihrem{/if} {if $__wcf->getUserProfileHandler()->canEditOwnProfile()}<a href="{link controller='User' object=$__wcf->user}editOnInit=true#about{/link}">Profil</a>{else}Profil{/if} {if LANGUAGE_USE_INFORMAL_VARIANT}deine{else}Ihre{/if} Region fest, um hier die Warnungen für {if LANGUAGE_USE_INFORMAL_VARIANT}deine{else}Ihre{/if} Region zu sehen.]]></item>
 			<item name="wcf.weatherWarning.end"><![CDATA[Ende]]></item>
 			<item name="wcf.weatherWarning.forestFireHazardIndex"><![CDATA[Waldbrand-Gefahrenindex WBI]]></item>
+			<item name="wcf.weatherWarning.germanyMap.alt"><![CDATA[Warnkarte Deutschland: {if $map === 'map'}alle Warnungen{else}{$mapName}{/if}]]></item>
 			<item name="wcf.weatherWarning.grasslandFireIndex"><![CDATA[Grasland - Feuerindex]]></item>
 			<item name="wcf.weatherWarning.hidePreliminary"><![CDATA[Vorabinformationen ausblenden]]></item>
 			<item name="wcf.weatherWarning.level"><![CDATA[Stufe {#$warning->getWarnLevel()} von {#$warning->getMaxWarnLevel()}]]></item>
