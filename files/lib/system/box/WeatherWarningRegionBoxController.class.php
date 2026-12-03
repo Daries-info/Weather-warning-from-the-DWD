@@ -32,6 +32,10 @@ final class WeatherWarningRegionBoxController extends AbstractBoxController
 
         $weatherWarningHandler = UserWeatherWarningHandler::getInstance();
         $region = $weatherWarningHandler->getRegion();
+        if ($region === '' && !$user->userID) {
+            return;
+        }
+
         $warnings = $weatherWarningHandler->getWarnings();
         $warningTime = WeatherWarningHandler::getInstance()->getWeatherWarningTime();
 

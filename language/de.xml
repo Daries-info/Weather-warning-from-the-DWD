@@ -73,9 +73,9 @@
 			<item name="wcf.weatherWarning.dwd.map.thaw"><![CDATA[Tauwetter]]></item>
 			<item name="wcf.weatherWarning.dwd.map.thunder"><![CDATA[Gewitter]]></item>
 			<item name="wcf.weatherWarning.dwd.map.uv"><![CDATA[UV-Strahlung]]></item>
-			<item name="wcf.weatherWarning.dwd.region"><![CDATA[Wetterwarnungen DWD ({if $region|empty}Region{else}{$region}{/if})]]></item>
-			<item name="wcf.weatherWarning.empty"><![CDATA[Aktuell liegen für die Region ({$region}) keine Warnungen vor.]]></item>
-			<item name="wcf.weatherWarning.empty.region"><![CDATA[Wenn {if LANGUAGE_USE_INFORMAL_VARIANT}Du in deinem{else}Sie in Ihrem{/if} {if $__wcf->getUserProfileHandler()->canEditOwnProfile()}<a href="{link controller='User' object=$__wcf->user}editOnInit=true#about{/link}">Profil</a>{else}Profil{/if} das Feld "Region" {if LANGUAGE_USE_INFORMAL_VARIANT}ausfüllst{else}ausfüllen{/if}, so {if LANGUAGE_USE_INFORMAL_VARIANT}erhältst Du{else}erhalten Sie{/if} hier regionale Warnmeldungen vom DWD.]]></item>
+			<item name="wcf.weatherWarning.dwd.region"><![CDATA[Wetterwarnungen{if !$region|empty} · {$region}{/if}]]></item>
+			<item name="wcf.weatherWarning.empty"><![CDATA[Für {$region} liegen aktuell keine Warnungen vor.]]></item>
+			<item name="wcf.weatherWarning.empty.region"><![CDATA[{if LANGUAGE_USE_INFORMAL_VARIANT}Lege in deinem{else}Legen Sie in Ihrem{/if} {if $__wcf->getUserProfileHandler()->canEditOwnProfile()}<a href="{link controller='User' object=$__wcf->user}editOnInit=true#about{/link}">Profil</a>{else}Profil{/if} {if LANGUAGE_USE_INFORMAL_VARIANT}deine{else}Ihre{/if} Region fest, um hier die Warnungen für {if LANGUAGE_USE_INFORMAL_VARIANT}deine{else}Ihre{/if} Region zu sehen.]]></item>
 			<item name="wcf.weatherWarning.end"><![CDATA[Ende]]></item>
 			<item name="wcf.weatherWarning.forestFireHazardIndex"><![CDATA[Waldbrand-Gefahrenindex WBI]]></item>
 			<item name="wcf.weatherWarning.grasslandFireIndex"><![CDATA[Grasland - Feuerindex]]></item>

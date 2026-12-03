@@ -73,9 +73,9 @@
 			<item name="wcf.weatherWarning.dwd.map.thaw"><![CDATA[Thaw]]></item>
 			<item name="wcf.weatherWarning.dwd.map.thunder"><![CDATA[Thunderstorm]]></item>
 			<item name="wcf.weatherWarning.dwd.map.uv"><![CDATA[UV radiation]]></item>
-			<item name="wcf.weatherWarning.dwd.region"><![CDATA[Weather warnings DWD ({if $region|empty}Region{else}{$region}{/if})]]></item>
-			<item name="wcf.weatherWarning.empty"><![CDATA[There are currently no warnings for the region ({$region}).]]></item>
-			<item name="wcf.weatherWarning.empty.region"><![CDATA[If you fill in the "Region" field in your {if $__wcf->getUserProfileHandler()->canEditOwnProfile()}<a href="{link controller='User' object=$__wcf->user}editOnInit=true#about{/link}">profile</a>{else}profile{/if}, you will receive regional warnings from the DWD here.]]></item>
+			<item name="wcf.weatherWarning.dwd.region"><![CDATA[Weather warnings{if !$region|empty} · {$region}{/if}]]></item>
+			<item name="wcf.weatherWarning.empty"><![CDATA[There are currently no warnings for {$region}.]]></item>
+			<item name="wcf.weatherWarning.empty.region"><![CDATA[Set your region in your {if $__wcf->getUserProfileHandler()->canEditOwnProfile()}<a href="{link controller='User' object=$__wcf->user}editOnInit=true#about{/link}">profile</a>{else}profile{/if} to see the warnings for your region here.]]></item>
 			<item name="wcf.weatherWarning.end"><![CDATA[End]]></item>
 			<item name="wcf.weatherWarning.forestFireHazardIndex"><![CDATA[Forest Fire Hazard Index WBI]]></item>
 			<item name="wcf.weatherWarning.grasslandFireIndex"><![CDATA[Grassland - Fire Index]]></item>

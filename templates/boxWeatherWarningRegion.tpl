@@ -48,4 +48,7 @@
 		<div class="warningTime">{lang}wcf.weatherWarning.warningTime{/lang}</div>
 	{/if}
 	<div class="allWarnings">{lang}wcf.weatherWarning.allWarnings{/lang}</div>
+	{if $warningTime}
+		<div class="weatherWarning__source">{lang}wcf.weatherWarning.source{/lang}</div>
+	{/if}
 </div>
