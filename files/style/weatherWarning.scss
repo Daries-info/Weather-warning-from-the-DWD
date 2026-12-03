@@ -425,3 +425,9 @@
 		width: 24px;
 	}
 }
+
+.weatherWarning__source {
+	color: var(--wcfContentDimmedText);
+	font-size: var(--wcfFontSizeSmall);
+	text-align: right;
+}

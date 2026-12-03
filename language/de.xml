@@ -102,6 +102,7 @@
 			<item name="wcf.weatherWarning.slider.next"><![CDATA[Nächste Warnung]]></item>
 			<item name="wcf.weatherWarning.slider.previous"><![CDATA[Vorherige Warnung]]></item>
 			<item name="wcf.weatherWarning.slider.slide"><![CDATA[Warnung {#$slide + 1} von {#$warnings|count}]]></item>
+			<item name="wcf.weatherWarning.source"><![CDATA[Quelle: Deutscher Wetterdienst]]></item>
 			<item name="wcf.weatherWarning.start"><![CDATA[Beginn]]></item>
 			<item name="wcf.weatherWarning.state"><![CDATA[Bundesland]]></item>
 			<item name="wcf.weatherWarning.type"><![CDATA[Warnart]]></item>

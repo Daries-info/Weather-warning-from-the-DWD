@@ -10,6 +10,8 @@
 	<div class="section {$listView->getContainerCssClassName()}">
 		{unsafe:$listView->render()}
 	</div>
+
+	<p class="weatherWarning__source">{lang}wcf.weatherWarning.source{/lang}</p>
 {else}
 	<p class="info">{lang}wcf.weatherWarning.noData{/lang}</p>
 {/if}
